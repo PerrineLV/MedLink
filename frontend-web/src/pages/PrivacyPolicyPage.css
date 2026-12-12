@@ -56,3 +56,19 @@
   font-size: 14px;
   color: var(--color-text-muted);
 }
+
+.privacy-card .privacy-back-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  color: var(--color-primary-light);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
