@@ -50,7 +50,7 @@ function periodRange(periodKey, customFrom, customTo, todayISO) {
 }
 
 export default function ExportPage() {
-  const todayISO = useMemo(() => toISODate(new Date()), []);
+  const [todayISO] = useState(() => toISODate(new Date()));
 
   const [patients, setPatients] = useState([]);
   const [selectedPatientId, setSelectedPatientId] = useState(null);

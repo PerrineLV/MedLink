@@ -1,4 +1,4 @@
-import { ScrollView, StyleSheet, Text, TouchableOpacity } from 'react-native';
+import { Linking, ScrollView, StyleSheet, Text, TouchableOpacity } from 'react-native';
 
 const COLORS = {
   primary: '#2E3862',
@@ -7,6 +7,8 @@ const COLORS = {
   text: '#1C2338',
   textMuted: '#5B6178',
 };
+
+const CONTACT_EMAIL = 'medlink-app@protonmail.com';
 
 export default function PrivacyPolicyScreen({ navigation }) {
   return (
@@ -68,7 +70,16 @@ export default function PrivacyPolicyScreen({ navigation }) {
       <Text style={styles.heading}>Contact</Text>
       <Text style={styles.paragraph}>
         Pour toute question relative à vos données personnelles, vous pouvez nous contacter à
-        l’adresse suivante : dpo@medlink.test.
+        l’adresse suivante :{' '}
+        <Text
+          style={styles.link}
+          accessibilityRole="link"
+          // Sans application mail configurée, openURL échoue : l'adresse reste lisible.
+          onPress={() => Linking.openURL(`mailto:${CONTACT_EMAIL}`).catch(() => {})}
+        >
+          {CONTACT_EMAIL}
+        </Text>
+        .
       </Text>
     </ScrollView>
   );
@@ -93,4 +104,5 @@ const styles = StyleSheet.create({
     marginBottom: 6,
   },
   paragraph: { fontSize: 14, color: COLORS.text, lineHeight: 20 },
+  link: { color: COLORS.primaryLight, fontWeight: '600' },
 });

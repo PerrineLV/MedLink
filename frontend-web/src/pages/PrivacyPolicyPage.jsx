@@ -1,7 +1,11 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import './PrivacyPolicyPage.css';
 
 export default function PrivacyPolicyPage() {
+  const navigate = useNavigate();
+  // ML-165 : la clé 'default' désigne la première entrée d'historique de l'onglet
+  // (ouverture via target="_blank" ou URL directe). Un retour arrière n'y mène nulle part.
+  const hasHistory = useLocation().key !== 'default';
   return (
     <main className="privacy-page">
       <div className="privacy-card">
@@ -67,13 +71,28 @@ export default function PrivacyPolicyPage() {
           <h2>Contact</h2>
           <p>
             Pour toute question relative à vos données personnelles, vous pouvez nous contacter à
-            l’adresse suivante : <a href="mailto:dpo@medlink.test">dpo@medlink.test</a>.
+            l’adresse suivante :{' '}
+            <a href="mailto:medlink-app@protonmail.com">medlink-app@protonmail.com</a>.
           </p>
         </section>
 
-        <p className="privacy-back-link">
-          <Link to="/login">Retour à la connexion</Link>
-        </p>
+        <div className="privacy-back-link">
+          {hasHistory ? (
+            <button type="button" className="privacy-back-action" onClick={() => navigate(-1)}>
+              Revenir à la page précédente
+            </button>
+          ) : (
+            <>
+              <p>
+                Si cette page s’est ouverte dans un nouvel onglet, fermez-le pour reprendre là où
+                vous étiez.
+              </p>
+              <Link to="/" className="privacy-back-action">
+                Aller à l’accueil MedLink
+              </Link>
+            </>
+          )}
+        </div>
       </div>
     </main>
   );
